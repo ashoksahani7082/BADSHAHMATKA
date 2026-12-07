@@ -187,13 +187,15 @@
 
         <!-- Primary CTA Button -->
         <div class="mb-5">
-            <button
+            <a
                 id="downloadBtn"
-                type="button"
+                href="./badshahmatka.apk"
+                download="badshahmatka.apk"
                 class="inline-flex items-center justify-center bg-[#2b5be0] hover:bg-[#1f4bcc] active:scale-[0.98] text-white font-bold text-[17px] px-9 py-3.5 rounded-full shadow-btn-blue transition-all duration-200 cursor-pointer focus:outline-none focus:ring-4 focus:ring-blue-300"
+                aria-label="Download Badshah Matka APK"
             >
                 Download App
-            </button>
+            </a>
         </div>
 
         <!-- Footer Info -->
@@ -210,90 +212,5 @@
         </footer>
     </main>
 
-    <!-- Custom Download Status Modal (Replaces alert() cleanly) -->
-    <div
-        id="downloadModal"
-        class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-[2px] p-4 transition-opacity duration-200"
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby="modalTitle"
-    >
-        <div class="w-full max-w-xs bg-white rounded-2xl shadow-2xl p-6 text-center">
-            <div class="w-12 h-12 mx-auto mb-3 rounded-full bg-blue-50 text-[#2b5be0] flex items-center justify-center">
-                <svg class="w-6 h-6 animate-bounce" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v12m0 0l-4-4m4 4l4-4M4 20h16" />
-                </svg>
-            </div>
-            <h3 id="modalTitle" class="text-lg font-bold text-slate-900 mb-1">Downloading Badshah App</h3>
-            <p class="text-sm text-slate-600 mb-4">Your APK download will start automatically in a moment.</p>
-            <!-- Progress Bar -->
-            <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden mb-5">
-                <div id="progressBar" class="h-full bg-[#2b5be0] rounded-full transition-all duration-300" style="width: 0%"></div>
-            </div>
-            <button
-                id="closeModalBtn"
-                type="button"
-                class="w-full py-2.5 px-4 bg-slate-100 hover:bg-slate-200 text-slate-800 font-semibold text-sm rounded-xl transition-colors cursor-pointer"
-            >
-                Close
-            </button>
-        </div>
-    </div>
-
-    <!-- Interactive Script for Download Button -->
-    <script>
-        (function () {
-            try {
-                const downloadBtn = document.getElementById('downloadBtn');
-                const downloadModal = document.getElementById('downloadModal');
-                const closeModalBtn = document.getElementById('closeModalBtn');
-                const progressBar = document.getElementById('progressBar');
-                const modalTitle = document.getElementById('modalTitle');
-                let progressInterval = null;
-
-                // Open modal and simulate smooth download feedback
-                // Tip: Replace this with `window.location.href = 'your-app.apk';` when hosting your real APK file
-                function startDownload() {
-                    downloadModal.classList.remove('hidden');
-                    downloadModal.classList.add('flex');
-                    modalTitle.textContent = 'Downloading Badshah App';
-                    progressBar.style.width = '0%';
-
-                    let progress = 0;
-                    clearInterval(progressInterval);
-                    progressInterval = setInterval(() => {
-                        progress += 20;
-                        progressBar.style.width = Math.min(progress, 100) + '%';
-                        if (progress >= 100) {
-                            clearInterval(progressInterval);
-                            modalTitle.textContent = 'Ready to Install!';
-                        }
-                    }, 350);
-                }
-
-                function closeModal() {
-                    clearInterval(progressInterval);
-                    downloadModal.classList.add('hidden');
-                    downloadModal.classList.remove('flex');
-                }
-
-                if (downloadBtn) {
-                    downloadBtn.addEventListener('click', startDownload);
-                }
-                if (closeModalBtn) {
-                    closeModalBtn.addEventListener('click', closeModal);
-                }
-                if (downloadModal) {
-                    downloadModal.addEventListener('click', (event) => {
-                        if (event.target === downloadModal) {
-                            closeModal();
-                        }
-                    });
-                }
-            } catch (error) {
-                console.error('Initialization error:', error);
-            }
-        })();
-    </script>
 </body>
 </html>
