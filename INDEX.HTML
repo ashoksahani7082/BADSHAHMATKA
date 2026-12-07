@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Badshah - India's No.1 Online Matka Application</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Noto Sans Devanagari for crisp English & Hindi text -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'Noto Sans Devanagari', 'sans-serif'],
+                    },
+                    boxShadow: {
+                        'card': '0 14px 38px rgba(15, 23, 42, 0.10), 0 4px 12px rgba(15, 23, 42, 0.05)',
+                        'btn-blue': '0 8px 20px -2px rgba(37, 87, 214, 0.45)',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="min-h-screen bg-[#e9edf3] flex items-center justify-center p-4 sm:p-6 font-sans antialiased selection:bg-blue-100">
+
+    <!-- Main Centered Card -->
+    <main class="w-full max-w-[410px] bg-white rounded-[26px] shadow-card px-7 sm:px-9 py-8 sm:py-9 text-center relative overflow-hidden">
+
+        <!-- Logo Emblem (Inline SVG matching Badshah Matka badge; easily replaceable with an <img> tag) -->
+        <div class="flex justify-center mb-3">
+            <div class="w-[108px] h-[108px] flex items-center justify-center">
+                <svg viewBox="0 0 220 220" class="w-full h-full drop-shadow-md" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Badshah Matka Logo">
+                    <defs>
+                        <!-- Metallic Gold Gradient -->
+                        <linearGradient id="goldGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                            <stop offset="0%" stop-color="#FFF3B0" />
+                            <stop offset="35%" stop-color="#F5B82E" />
+                            <stop offset="70%" stop-color="#C97E10" />
+                            <stop offset="100%" stop-color="#F7C948" />
+                        </linearGradient>
+                        <!-- Text Gold Gradient -->
+                        <linearGradient id="textGold" x1="0%" y1="0%" x2="0%" y2="100%">
+                            <stop offset="0%" stop-color="#FFE680" />
+                            <stop offset="50%" stop-color="#F3A712" />
+                            <stop offset="100%" stop-color="#B86200" />
+                        </linearGradient>
+                        <!-- Dark Badge Background -->
+                        <radialGradient id="badgeBg" cx="50%" cy="45%" r="55%">
+                            <stop offset="0%" stop-color="#3A2512" />
+                            <stop offset="60%" stop-color="#140C06" />
+                            <stop offset="100%" stop-color="#050302" />
+                        </radialGradient>
+                        <!-- Red Velvet Crown Gradient -->
+                        <linearGradient id="crownRed" x1="0%" y1="0%" x2="0%" y2="100%">
+                            <stop offset="0%" stop-color="#E11D2E" />
+                            <stop offset="100%" stop-color="#7F0914" />
+                        </linearGradient>
+                        <!-- Glossy Ball Gradients -->
+                        <radialGradient id="ballRed" cx="35%" cy="30%" r="70%">
+                            <stop offset="0%" stop-color="#D93838" />
+                            <stop offset="65%" stop-color="#6B0F0F" />
+                            <stop offset="100%" stop-color="#1F0404" />
+                        </radialGradient>
+                        <radialGradient id="ballGold" cx="35%" cy="30%" r="70%">
+                            <stop offset="0%" stop-color="#E8C27A" />
+                            <stop offset="65%" stop-color="#7A541E" />
+                            <stop offset="100%" stop-color="#211404" />
+                        </radialGradient>
+                        <radialGradient id="ballDark" cx="35%" cy="30%" r="70%">
+                            <stop offset="0%" stop-color="#6E6E6E" />
+                            <stop offset="65%" stop-color="#1C1C1C" />
+                            <stop offset="100%" stop-color="#050505" />
+                        </radialGradient>
+                    </defs>
+
+                    <!-- Outer Ornate Circle -->
+                    <circle cx="110" cy="115" r="88" fill="url(#badgeBg)" stroke="url(#goldGrad)" stroke-width="6" />
+                    <circle cx="110" cy="115" r="80" fill="none" stroke="#8C5A14" stroke-width="2" stroke-dasharray="4 3" />
+
+                    <!-- Royal Crown at Top -->
+                    <g transform="translate(110, 48)">
+                        <!-- Red Cushion -->
+                        <path d="M-34,14 C-42,-8 -22,-22 -8,-14 C-4,-24 4,-24 8,-14 C22,-22 42,-8 34,14 Z" fill="url(#crownRed)" stroke="url(#goldGrad)" stroke-width="2.5" />
+                        <!-- Gold Ribs & Arches -->
+                        <path d="M-34,14 Q-18,-18 0,-22 Q18,-18 34,14" fill="none" stroke="url(#goldGrad)" stroke-width="3.5" />
+                        <path d="M0,-25 L0,14" stroke="url(#goldGrad)" stroke-width="3.5" />
+                        <path d="M-18,14 Q-12,-10 0,-22" fill="none" stroke="url(#goldGrad)" stroke-width="2.5" />
+                        <path d="M18,14 Q12,-10 0,-22" fill="none" stroke="url(#goldGrad)" stroke-width="2.5" />
+                        <!-- Top Cross/Finial -->
+                        <circle cx="0" cy="-28" r="4.5" fill="url(#goldGrad)" />
+                        <rect x="-1.8" y="-36" width="3.6" height="9" rx="1" fill="url(#goldGrad)" />
+                        <rect x="-4.5" y="-33" width="9" height="3" rx="1" fill="url(#goldGrad)" />
+                        <!-- Crown Base Band -->
+                        <rect x="-36" y="10" width="72" height="11" rx="4" fill="url(#goldGrad)" stroke="#593506" stroke-width="1.5" />
+                        <!-- Gems on Base Band -->
+                        <circle cx="0" cy="15.5" r="3" fill="#DC2626" />
+                        <circle cx="-16" cy="15.5" r="2.3" fill="#2563EB" />
+                        <circle cx="16" cy="15.5" r="2.3" fill="#2563EB" />
+                        <circle cx="-28" cy="15.5" r="1.8" fill="#16A34A" />
+                        <circle cx="28" cy="15.5" r="1.8" fill="#16A34A" />
+                    </g>
+
+                    <!-- Banner Text: BADSHAH -->
+                    <text x="110" y="114" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-weight="900" font-size="37" letter-spacing="0.5" fill="url(#textGold)" stroke="#1A0B00" stroke-width="4" paint-order="stroke">BADSHAH</text>
+
+                    <!-- Sub Text: MATKA -->
+                    <text x="110" y="142" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-weight="800" font-size="25" letter-spacing="2.5" fill="#F8E7B9" stroke="#1A0B00" stroke-width="3" paint-order="stroke">MATKA</text>
+
+                    <!-- Decorative Swirls Flanking MATKA -->
+                    <path d="M38,132 Q46,125 52,135 Q46,144 38,138" fill="none" stroke="url(#goldGrad)" stroke-width="2.2" stroke-linecap="round" />
+                    <path d="M182,132 Q174,125 168,135 Q174,144 182,138" fill="none" stroke="url(#goldGrad)" stroke-width="2.2" stroke-linecap="round" />
+
+                    <!-- Bottom Three Numbered Balls (2, 8, 9) -->
+                    <!-- Left Ball: 2 -->
+                    <g transform="translate(76, 173)">
+                        <circle cx="0" cy="0" r="17" fill="url(#ballRed)" stroke="#D49B35" stroke-width="1.5" />
+                        <circle cx="0" cy="0" r="9.5" fill="#FFFDF5" />
+                        <text x="0" y="4.5" text-anchor="middle" font-family="Inter, sans-serif" font-weight="800" font-size="13" fill="#111827">2</text>
+                    </g>
+
+                    <!-- Right Ball: 9 -->
+                    <g transform="translate(144, 173)">
+                        <circle cx="0" cy="0" r="17" fill="url(#ballDark)" stroke="#D49B35" stroke-width="1.5" />
+                        <circle cx="0" cy="0" r="9.5" fill="#FFFDF5" />
+                        <text x="0" y="4.5" text-anchor="middle" font-family="Inter, sans-serif" font-weight="800" font-size="13" fill="#111827">9</text>
+                    </g>
+
+                    <!-- Center Ball: 8 (slightly larger & prominent) -->
+                    <g transform="translate(110, 177)">
+                        <circle cx="0" cy="0" r="21" fill="url(#ballGold)" stroke="#FFE082" stroke-width="2" />
+                        <circle cx="0" cy="0" r="11.5" fill="#FFFDF5" />
+                        <text x="0" y="5.5" text-anchor="middle" font-family="Inter, sans-serif" font-weight="900" font-size="16" fill="#111827">8</text>
+                    </g>
+                </svg>
+            </div>
+        </div>
+
+        <!-- Brand Title -->
+        <h1 class="text-[32px] sm:text-[34px] font-bold text-[#2b4d9c] tracking-tight leading-tight mb-2">
+            Badshah
+        </h1>
+
+        <!-- Downloads Counter -->
+        <p class="text-[15px] sm:text-[16px] font-medium text-[#525866] tracking-wide mb-2">
+            --- 487K+ DOWNLOADS ---
+        </p>
+
+        <!-- Tagline -->
+        <p class="text-[16px] sm:text-[17px] font-medium text-[#525866] mb-6">
+            India's <span class="text-[#f59e0b] font-bold">No.1</span> Online <span class="text-[#f59e0b] font-bold">Matka</span> Application
+        </p>
+
+        <!-- Features Section (Left Aligned) -->
+        <section class="text-left mb-8" aria-label="Features">
+            <h2 class="text-[22px] sm:text-[23px] font-bold text-[#f59e0b] mb-5 leading-snug">
+                विशेषताएँ :-
+            </h2>
+
+            <ul class="space-y-4 text-[17.5px] sm:text-[18.5px] font-bold text-[#000000]">
+                <li class="flex items-center gap-3">
+                    <span class="text-[20px] leading-none select-none" aria-hidden="true">📊</span>
+                    <span>Deposit - ₹100</span>
+                </li>
+                <li class="flex items-center gap-3">
+                    <span class="text-[20px] leading-none select-none" aria-hidden="true">🎯</span>
+                    <span>Withdrawal – ₹1000</span>
+                </li>
+                <li class="flex items-center gap-3">
+                    <span class="text-[20px] leading-none select-none" aria-hidden="true">💰</span>
+                    <span>Minimum bet 5 into</span>
+                </li>
+                <li class="flex items-center gap-3">
+                    <span class="text-[20px] leading-none select-none" aria-hidden="true">🔒</span>
+                    <span>Secured &amp; Play</span>
+                </li>
+                <li class="flex items-center gap-3">
+                    <span class="text-[20px] leading-none select-none" aria-hidden="true">📞</span>
+                    <span>24×7 Help Support</span>
+                </li>
+            </ul>
+        </section>
+
+        <!-- Primary CTA Button -->
+        <div class="mb-5">
+            <button
+                id="downloadBtn"
+                type="button"
+                class="inline-flex items-center justify-center bg-[#2b5be0] hover:bg-[#1f4bcc] active:scale-[0.98] text-white font-bold text-[17px] px-9 py-3.5 rounded-full shadow-btn-blue transition-all duration-200 cursor-pointer focus:outline-none focus:ring-4 focus:ring-blue-300"
+            >
+                Download App
+            </button>
+        </div>
+
+        <!-- Footer Info -->
+        <footer class="space-y-1.5">
+            <p class="text-[#e60000] font-bold text-[15.5px] sm:text-[16px]">
+                24×7 Customer Support
+            </p>
+            <p class="text-[#f1bc70] font-bold text-[14.5px] sm:text-[15.5px] leading-snug">
+                ⚡ Hurry! Limited-time bonus for new users ⚡
+            </p>
+            <p class="text-[#737373] text-[13px] sm:text-[13.5px] font-normal pt-2">
+                Minimum Deposit ₹100 • Minimum Withdrawal ₹1000
+            </p>
+        </footer>
+    </main>
+
+    <!-- Custom Download Status Modal (Replaces alert() cleanly) -->
+    <div
+        id="downloadModal"
+        class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-[2px] p-4 transition-opacity duration-200"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="modalTitle"
+    >
+        <div class="w-full max-w-xs bg-white rounded-2xl shadow-2xl p-6 text-center">
+            <div class="w-12 h-12 mx-auto mb-3 rounded-full bg-blue-50 text-[#2b5be0] flex items-center justify-center">
+                <svg class="w-6 h-6 animate-bounce" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v12m0 0l-4-4m4 4l4-4M4 20h16" />
+                </svg>
+            </div>
+            <h3 id="modalTitle" class="text-lg font-bold text-slate-900 mb-1">Downloading Badshah App</h3>
+            <p class="text-sm text-slate-600 mb-4">Your APK download will start automatically in a moment.</p>
+            <!-- Progress Bar -->
+            <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden mb-5">
+                <div id="progressBar" class="h-full bg-[#2b5be0] rounded-full transition-all duration-300" style="width: 0%"></div>
+            </div>
+            <button
+                id="closeModalBtn"
+                type="button"
+                class="w-full py-2.5 px-4 bg-slate-100 hover:bg-slate-200 text-slate-800 font-semibold text-sm rounded-xl transition-colors cursor-pointer"
+            >
+                Close
+            </button>
+        </div>
+    </div>
+
+    <!-- Interactive Script for Download Button -->
+    <script>
+        (function () {
+            try {
+                const downloadBtn = document.getElementById('downloadBtn');
+                const downloadModal = document.getElementById('downloadModal');
+                const closeModalBtn = document.getElementById('closeModalBtn');
+                const progressBar = document.getElementById('progressBar');
+                const modalTitle = document.getElementById('modalTitle');
+                let progressInterval = null;
+
+                // Open modal and simulate smooth download feedback
+                // Tip: Replace this with `window.location.href = 'your-app.apk';` when hosting your real APK file
+                function startDownload() {
+                    downloadModal.classList.remove('hidden');
+                    downloadModal.classList.add('flex');
+                    modalTitle.textContent = 'Downloading Badshah App';
+                    progressBar.style.width = '0%';
+
+                    let progress = 0;
+                    clearInterval(progressInterval);
+                    progressInterval = setInterval(() => {
+                        progress += 20;
+                        progressBar.style.width = Math.min(progress, 100) + '%';
+                        if (progress >= 100) {
+                            clearInterval(progressInterval);
+                            modalTitle.textContent = 'Ready to Install!';
+                        }
+                    }, 350);
+                }
+
+                function closeModal() {
+                    clearInterval(progressInterval);
+                    downloadModal.classList.add('hidden');
+                    downloadModal.classList.remove('flex');
+                }
+
+                if (downloadBtn) {
+                    downloadBtn.addEventListener('click', startDownload);
+                }
+                if (closeModalBtn) {
+                    closeModalBtn.addEventListener('click', closeModal);
+                }
+                if (downloadModal) {
+                    downloadModal.addEventListener('click', (event) => {
+                        if (event.target === downloadModal) {
+                            closeModal();
+                        }
+                    });
+                }
+            } catch (error) {
+                console.error('Initialization error:', error);
+            }
+        })();
+    </script>
+</body>
+</html>
