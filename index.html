@@ -74,6 +74,76 @@
     footer { text-align:center; margin-top:18px; color:#789b95; font-size:11px; letter-spacing:.2px; }
     @media(max-width:380px) { .card { padding:30px 19px 24px; } .steps { gap:6px; } .step { padding:11px 4px; } }
     @media(prefers-reduced-motion:reduce) { *,*:before,*:after { animation:none!important; transition:none!important; } }
+  
+    /* White + light-green 3D theme */
+    :root {
+      --bg:#f5fff7; --surface:rgba(255,255,255,.92); --line:rgba(67,160,95,.24);
+      --accent:#43a765; --accent2:#b9efc6; --text:#183b25; --muted:#64816c;
+    }
+    body {
+      background:
+        radial-gradient(ellipse at 15% 15%,rgba(155,231,174,.42),transparent 35%),
+        radial-gradient(ellipse at 85% 85%,rgba(194,244,204,.55),transparent 38%),
+        linear-gradient(135deg,#ffffff 0%,#f1fff4 55%,#e6f8eb 100%);
+      perspective:1200px;
+    }
+    .orb { filter:blur(2px); opacity:.65; }
+    .orb.one { background:rgba(91,196,120,.22); }
+    .orb.two { background:rgba(125,220,148,.24); }
+    .orb.three { background:rgba(174,232,185,.55); }
+    .wrap { perspective:1200px; }
+    .card {
+      background:linear-gradient(145deg,rgba(255,255,255,.98),rgba(239,255,243,.94));
+      border:1px solid rgba(76,170,101,.25);
+      box-shadow:0 28px 70px rgba(49,116,66,.14),0 8px 18px rgba(49,116,66,.08),inset 0 1px 0 #fff;
+      animation:card3d 7s ease-in-out infinite;
+      transform-style:preserve-3d;
+    }
+    .card:before {
+      background:linear-gradient(135deg,rgba(103,201,127,.55),transparent 42%,transparent 68%,rgba(176,232,187,.8));
+    }
+    @keyframes card3d {
+      0%,100% { transform:rotateX(0deg) rotateY(0deg) translateY(0); }
+      25% { transform:rotateX(1.2deg) rotateY(-1.4deg) translateY(-5px); }
+      50% { transform:rotateX(-.8deg) rotateY(1.3deg) translateY(-8px); }
+      75% { transform:rotateX(1deg) rotateY(.8deg) translateY(-4px); }
+    }
+    .logo-ring {
+      background:linear-gradient(145deg,#7bd493,#c9f4d2 48%,#45a966);
+      box-shadow:0 9px 0 #d8f4de,0 16px 28px rgba(57,145,79,.2),inset 0 2px 4px rgba(255,255,255,.8);
+      transform:translateZ(28px);
+      animation:logo3d 5s ease-in-out infinite;
+    }
+    @keyframes logo3d {
+      0%,100% { transform:translateZ(28px) rotateY(-5deg); }
+      50% { transform:translateZ(38px) rotateY(5deg); }
+    }
+    .logo-inner { background:linear-gradient(145deg,#fff,#e9ffed); border-color:#a9e8b7; }
+    .logo-inner span { color:#318c4d; text-shadow:2px 3px 0 rgba(154,224,169,.65); }
+    h1 { color:#1e4a2c; text-shadow:0 2px 0 #fff; }
+    h1 span { color:#49a765; }
+    .topline { color:#548362; }
+    .topline:before,.topline:after { background:linear-gradient(90deg,transparent,#78c98d); }
+    .subtitle { color:#66816c; }
+    .status { color:#36784a; background:#effcf1; border-color:#c6ebce; }
+    .dot { background:#59bd75; box-shadow:0 0 10px rgba(89,189,117,.7); }
+    .download {
+      color:#fff; background:linear-gradient(110deg,#42a963,#77d18e 55%,#9be5aa);
+      box-shadow:0 7px 0 #32884e,0 13px 25px rgba(61,157,87,.24),inset 0 1px 0 rgba(255,255,255,.65);
+      transition:transform .25s ease,box-shadow .25s ease;
+    }
+    .download:hover { transform:translateY(-4px) translateZ(8px); box-shadow:0 10px 0 #32884e,0 18px 30px rgba(61,157,87,.3); }
+    .file-note { color:#829b87; }
+    .divider { background:linear-gradient(90deg,transparent,#b9e5c2,transparent); }
+    .steps-title { color:#315b3b; }
+    .step { background:linear-gradient(145deg,#fff,#f1fff4); border-color:#d2eed8; box-shadow:0 5px 14px rgba(59,133,76,.07),inset 0 1px 0 #fff; }
+    .step b { color:#fff; background:linear-gradient(145deg,#48ad67,#8bd99d); box-shadow:0 3px 0 #368b50; }
+    .step span { color:#66816c; }
+    footer { color:#789781; }
+    @media(prefers-reduced-motion:reduce) {
+      .card,.logo-ring { animation:none!important; }
+    }
+
   </style>
   <!-- Meta Pixel Code -->
   <script>
@@ -89,7 +159,7 @@
   fbq('track', 'PageView');
   </script>
   <noscript><img height="1" width="1" style="display:none"
-  src="https://www.facebook.com/tr?id=2219166002334917&ev=PageView&noscript=1"
+  src="https://www.facebook.com/tr?id=1663430801909062&ev=PageView&noscript=1"
   /></noscript>
   <!-- End Meta Pixel Code -->
 </head>
